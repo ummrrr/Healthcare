@@ -22,22 +22,22 @@ async function main() {
   // 2. Create Admin
   const admin = await prisma.user.create({
     data: {
-      name: 'Dr. Arthur Vance (Chief Admin)',
+      name: 'Dr. Arjun Verma (Chief Admin)',
       email: 'admin@clinic.com',
       password_hash: adminPw,
       role: 'ADMIN',
-      phone: '+1 (555) 000-1111',
+      phone: '+91 98765 43210',
     },
   });
 
   // 3. Create Doctors
   const docUser1 = await prisma.user.create({
     data: {
-      name: 'Dr. Sarah Jenkins',
-      email: 'dr.jenkins@clinic.com',
+      name: 'Dr. Priya Sharma',
+      email: 'dr.priya@clinic.com',
       password_hash: hashedPw,
       role: 'DOCTOR',
-      phone: '+1 (555) 101-2222',
+      phone: '+91 98765 10101',
     },
   });
 
@@ -59,11 +59,11 @@ async function main() {
 
   const docUser2 = await prisma.user.create({
     data: {
-      name: 'Dr. Alex Rivera',
-      email: 'dr.rivera@clinic.com',
+      name: 'Dr. Rohan Desai',
+      email: 'dr.rohan@clinic.com',
       password_hash: hashedPw,
       role: 'DOCTOR',
-      phone: '+1 (555) 202-3333',
+      phone: '+91 98765 20202',
     },
   });
 
@@ -85,11 +85,11 @@ async function main() {
 
   const docUser3 = await prisma.user.create({
     data: {
-      name: 'Dr. Maya Patel',
-      email: 'dr.patel@clinic.com',
+      name: 'Dr. Ananya Singh',
+      email: 'dr.ananya@clinic.com',
       password_hash: hashedPw,
       role: 'DOCTOR',
-      phone: '+1 (555) 303-4444',
+      phone: '+91 98765 30303',
     },
   });
 
@@ -112,21 +112,21 @@ async function main() {
   // 4. Create Patients
   const patient1 = await prisma.user.create({
     data: {
-      name: 'John Doe',
-      email: 'patient.john@example.com',
+      name: 'Rahul Kumar',
+      email: 'patient.rahul@example.com',
       password_hash: hashedPw,
       role: 'PATIENT',
-      phone: '+1 (555) 444-5555',
+      phone: '+91 98765 44444',
     },
   });
 
   const patient2 = await prisma.user.create({
     data: {
-      name: 'Emma Watson',
-      email: 'patient.emma@example.com',
+      name: 'Neha Gupta',
+      email: 'patient.neha@example.com',
       password_hash: hashedPw,
       role: 'PATIENT',
-      phone: '+1 (555) 666-7777',
+      phone: '+91 98765 66666',
     },
   });
 
@@ -251,11 +251,11 @@ async function main() {
   console.log('Seeding completed successfully!');
   console.log('--- Test Accounts ---');
   console.log('Admin:    admin@clinic.com / admin123');
-  console.log('Doctor:   dr.jenkins@clinic.com / password123');
-  console.log('Doctor:   dr.rivera@clinic.com / password123');
-  console.log('Doctor:   dr.patel@clinic.com / password123');
-  console.log('Patient:  patient.john@example.com / password123');
-  console.log('Patient:  patient.emma@example.com / password123');
+  console.log('Doctor:   dr.priya@clinic.com / password123');
+  console.log('Doctor:   dr.rohan@clinic.com / password123');
+  console.log('Doctor:   dr.ananya@clinic.com / password123');
+  console.log('Patient:  patient.rahul@example.com / password123');
+  console.log('Patient:  patient.neha@example.com / password123');
 }
 
 main()

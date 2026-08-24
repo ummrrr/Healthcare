@@ -63,12 +63,12 @@ Use the **Interactive Demo Sandbox** bar at the top of the app or log in manuall
 
 | Role | Email | Password | Details |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `admin@clinic.com` | `admin123` | Dr. Arthur Vance (Chief Admin) |
-| **Doctor** | `dr.jenkins@clinic.com` | `password123` | Dr. Sarah Jenkins (Cardiology, 30m slots) |
-| **Doctor** | `dr.rivera@clinic.com` | `password123` | Dr. Alex Rivera (Dermatology, 20m slots) |
-| **Doctor** | `dr.patel@clinic.com` | `password123` | Dr. Maya Patel (General Medicine, 15m slots) |
-| **Patient** | `patient.john@example.com` | `password123` | John Doe |
-| **Patient** | `patient.emma@example.com` | `password123` | Emma Watson |
+| **Admin** | `admin@clinic.com` | `admin123` | Dr. Arjun Verma (Chief Admin) |
+| **Doctor** | `dr.priya@clinic.com` | `password123` | Dr. Priya Sharma (Cardiology, 30m slots) |
+| **Doctor** | `dr.rohan@clinic.com` | `password123` | Dr. Rohan Desai (Dermatology, 20m slots) |
+| **Doctor** | `dr.ananya@clinic.com` | `password123` | Dr. Ananya Singh (General Medicine, 15m slots) |
+| **Patient** | `patient.rahul@example.com` | `password123` | Rahul Kumar |
+| **Patient** | `patient.neha@example.com` | `password123` | Neha Gupta |
 
 ---
 
