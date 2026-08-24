@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  password_hash String
+  role          String         // "PATIENT" | "DOCTOR" | "ADMIN"
+  phone         String?
+  created_at    DateTime       @default(now())
+  updated_at    DateTime       @updatedAt
+
+  doctor_profile Doctor?
+  patient_appointments Appointment[] @relation("PatientAppointments")
+  medication_reminders MedicationReminder[]
+}
+
+model Doctor {
+  id                 String         @id @default(uuid())
+  user_id            String         @unique
+  user               User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  specialisation     String
+  slot_duration_mins Int            @default(30)
+  working_hours      String         // JSON string: { "days": [1,2,3,4,5], "start": "09:00", "end": "17:00" }
+  bio                String?
+  room_number        String?
+  is_active          Boolean        @default(true)
+  created_at         DateTime       @default(now())
+  updated_at         DateTime       @updatedAt
+
+  leave_days         LeaveDay[]
+  appointments       Appointment[]  @relation("DoctorAppointments")
+}
+
+model LeaveDay {
+  id         String   @id @default(uuid())
+  doctor_id  String
+  doctor     Doctor   @relation(fields: [doctor_id], references: [id], onDelete: Cascade)
+  date       String   // Format: "YYYY-MM-DD"
+  reason     String?
+  created_at DateTime @default(now())
+
+  @@unique([doctor_id, date])
+}
+
+model Appointment {
+  id                         String         @id @default(uuid())
+  patient_id                 String
+  patient                    User           @relation("PatientAppointments", fields: [patient_id], references: [id], onDelete: Cascade)
+  doctor_id                  String
+  doctor                     Doctor         @relation("DoctorAppointments", fields: [doctor_id], references: [id], onDelete: Cascade)
+  slot_start                 DateTime
+  slot_end                   DateTime
+  status                     String         // "HELD" | "CONFIRMED" | "COMPLETED" | "CANCELLED" | "NEEDS_RESCHEDULE"
+  held_until                 DateTime?      // 10-minute hold expiry for booking reservation
+  calendar_event_id_patient  String?
+  calendar_event_id_doctor   String?
+  created_at                 DateTime       @default(now())
+  updated_at                 DateTime       @updatedAt
+
+  symptom_form               SymptomForm?
+  visit_note                 VisitNote?
+  medication_reminders       MedicationReminder[]
+  notification_logs          NotificationLog[]
+
+  @@index([doctor_id, slot_start])
+  @@index([patient_id, slot_start])
+  @@index([status])
+}
+
+model SymptomForm {
+  id             String      @id @default(uuid())
+  appointment_id String      @unique
+  appointment    Appointment @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  symptoms_text  String
+  llm_summary    String?     // JSON string: { urgency_level: "High", chief_complaint: "...", suggested_questions: [...] }
+  urgency_level  String?     // "LOW" | "MEDIUM" | "HIGH"
+  created_at     DateTime    @default(now())
+}
+
+model VisitNote {
+  id                  String      @id @default(uuid())
+  appointment_id      String      @unique
+  appointment         Appointment @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  doctor_notes        String
+  prescription        String      // JSON string of medications list
+  llm_patient_summary String?     // JSON string or structured text: { explanation: "...", schedule: "...", follow_up: "..." }
+  created_at          DateTime    @default(now())
+  updated_at          DateTime    @updatedAt
+}
+
+model MedicationReminder {
+  id               String      @id @default(uuid())
+  appointment_id   String
+  appointment      Appointment @relation(fields: [appointment_id], references: [id], onDelete: Cascade)
+  patient_id       String
+  patient          User        @relation(fields: [patient_id], references: [id], onDelete: Cascade)
+  medication       String
+  dosage           String?
+  frequency        String      // "ONCE_DAILY", "TWICE_DAILY", "EVERY_8_HOURS", "AS_NEEDED"
+  next_reminder_at DateTime
+  end_date         DateTime?
+  status           String      @default("ACTIVE") // "ACTIVE" | "COMPLETED" | "PAUSED"
+  last_sent_at     DateTime?
+  created_at       DateTime    @default(now())
+  updated_at       DateTime    @updatedAt
+
+  @@index([patient_id, status])
+  @@index([next_reminder_at])
+}
+
+model NotificationLog {
+  id              String       @id @default(uuid())
+  appointment_id  String?
+  appointment     Appointment? @relation(fields: [appointment_id], references: [id], onDelete: SetNull)
+  recipient_email String
+  type            String       // "BOOKING_CONFIRMATION" | "REMINDER" | "CANCELLATION" | "LEAVE_RESCHEDULE" | "MEDICATION_REMINDER"
+  channel         String       @default("EMAIL") // "EMAIL" | "CALENDAR"
+  status          String       // "PENDING" | "SENT" | "FAILED"
+  retry_count     Int          @default(0)
+  last_error      String?
+  payload         String?      // JSON data
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+
+  @@index([status, retry_count])
+}
