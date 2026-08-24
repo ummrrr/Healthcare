@@ -91,14 +91,14 @@ export default function AuthModal({ mode, onClose, onSwitchMode }: AuthModalProp
             <div className="grid grid-cols-3 gap-2 text-xs">
               <button
                 type="button"
-                onClick={() => handleQuickFill('patient.john@example.com', 'password123')}
+                onClick={() => handleQuickFill('patient.rahul@example.com', 'password123')}
                 className="p-1.5 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:text-blue-700 font-medium text-center shadow-2xs transition"
               >
                 👤 Patient
               </button>
               <button
                 type="button"
-                onClick={() => handleQuickFill('dr.jenkins@clinic.com', 'password123')}
+                onClick={() => handleQuickFill('dr.priya@clinic.com', 'password123')}
                 className="p-1.5 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:text-blue-700 font-medium text-center shadow-2xs transition"
               >
                 🩺 Doctor
