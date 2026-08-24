@@ -1,5 +1,6 @@
 # 🏥 Healthcare Appointment & Follow-up Manager (ClinicaOS Health)
 
+**🌐 Live Demo:** [https://healthcare-seven-tau.vercel.app/](https://healthcare-seven-tau.vercel.app/)
 An enterprise-grade, full-stack healthcare platform engineered with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma ORM**, and **Multi-Provider AI (Claude / OpenAI / Gemini)**.
 
 Designed around separate portals for **Patients**, **Doctors**, and **Administrators** with dynamic scheduling, concurrency double-booking locks, AI pre-visit briefings, post-visit care plan generators, automated leave reschedule cascades, Google Calendar OAuth 2.0 synchronization, and background notification retry queues.
